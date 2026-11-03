@@ -255,7 +255,7 @@ def copy_model_variables(model_from: keras.Model, model_to: keras.Model) \
                     if var_name in vars_from:
                         use_internal_variables = False
                         break
-                    vars_from[v.path] = v
+                    vars_from[var_name] = v
                 var_names = {}
                 for v in obj_to._variables:
                     var_name = v.path
@@ -267,7 +267,7 @@ def copy_model_variables(model_from: keras.Model, model_to: keras.Model) \
                     if var_name in vars_to:
                         use_internal_variables = False
                         break
-                    vars_to[v.path] = v
+                    vars_to[var_name] = v
             if not use_internal_variables:
                 vars_from = {}
                 vars_to = {}
